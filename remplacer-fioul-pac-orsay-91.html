@@ -62,10 +62,11 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
 function submitForm(e) {
   e.preventDefault();
   const data = { nom: e.target.nom.value, tel: e.target.tel.value, surface: e.target.surface.value, source: 'remplacer-fioul-pac-orsay-91', commune: 'Orsay' };
-  fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-    .then(r => r.json())
-    .then(r => { if(r.ok) { alert('Devis en 24-48h\n06 04 43 34 20'); e.target.reset(); } });
+  MPALead.hideError(e.target);
+  MPALead.post(data)
+    .then(ok => { if(ok) { alert('Devis en 24-48h\n06 04 43 34 20'); e.target.reset(); } else { MPALead.showError(e.target); } });
 }
 </script>
+<script src="/assets/js/lead-submit.js?v=20261205"></script>
 </body>
 </html>

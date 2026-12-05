@@ -246,23 +246,27 @@ async function submitGuideForm(e){
   if(!prenom || !email) return;
 
   const btn = e.target.querySelector('.btn-submit');
+  const btnLabel = btn.textContent;
   btn.disabled = true;
   btn.textContent = 'Envoi en cours...';
 
-  try {
-    // Submit to Cloudflare Function /api/lead avec un flag guide
-    await fetch('/api/lead', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({
-        prenom: prenom,
-        email: email,
-        situation: 'Demande guide 2026',
-        consent: true,
-        source: 'guide-2026'
-      })
-    }).catch(()=>{});
+  // Envoi vers /api/lead (Cloudflare Pages Function -> Brevo) ; aucun succès si l'envoi échoue.
+  MPALead.hideError(e.target);
+  const ok = await MPALead.post({
+    prenom: prenom,
+    email: email,
+    situation: 'Demande guide 2026',
+    consent: true,
+    source: 'guide-2026'
+  });
+  if(!ok){
+    btn.disabled = false;
+    btn.textContent = btnLabel;
+    MPALead.showError(e.target);
+    return;
+  }
 
+  try {
     // Tracking
     if(typeof gtag !== 'undefined') gtag('event','generate_lead',{event_category:'guide',event_label:'guide-2026'});
     if(typeof fbq !== 'undefined') fbq('track','Lead');
@@ -272,5 +276,6 @@ async function submitGuideForm(e){
   document.getElementById('formConfirm').classList.add('show');
 }
 </script>
+<script src="/assets/js/lead-submit.js?v=20261205"></script>
 </body>
 </html>

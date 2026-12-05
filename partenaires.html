@@ -230,7 +230,7 @@
       <h3>Formulaire de candidature partenaire</h3>
       <p>Remplissez ce formulaire ou écrivez-nous directement à <a href="mailto:partenaires@maprimeadapt-idf.fr" style="color:var(--green);font-weight:600;">partenaires@maprimeadapt-idf.fr</a></p>
 
-      <form action="https://formspree.io/f/YOUR_ID" method="POST">
+      <form action="/api/lead" method="POST" data-mpa-lead>
         <div class="form-row">
           <div class="form-field"><label>Nom &amp; Prénom *</label><input type="text" name="nom" required></div>
           <div class="form-field"><label>Structure / Entreprise *</label><input type="text" name="structure" required></div>
@@ -323,5 +323,6 @@
   </div>
 </footer>
 
+<script src="/assets/js/lead-submit.js?v=20261205"></script>
 </body>
 </html>

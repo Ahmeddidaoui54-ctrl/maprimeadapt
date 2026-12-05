@@ -584,23 +584,21 @@ function submitForm(e) {
     source: 'simulateur-pac-2026'
   };
 
-  fetch('/api/lead', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data)
-  })
-  .then(r => r.json())
-  .then(r => {
-    if (r.ok) {
+  MPALead.hideError(e.target);
+  MPALead.post(data)
+  .then(ok => {
+    if (ok) {
       alert('Merci ! Nous vous appellerons dans les 24h.\n\nTéléphone : 06 04 43 34 20');
       e.target.reset();
+    } else {
+      MPALead.showError(e.target);
     }
-  })
-  .catch(err => console.error(err));
+  });
 }
 
 updateUI();
 </script>
 
+<script src="/assets/js/lead-submit.js?v=20261205"></script>
 </body>
 </html>

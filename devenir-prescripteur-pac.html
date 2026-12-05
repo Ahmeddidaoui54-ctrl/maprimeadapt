@@ -116,11 +116,12 @@ function submitForm(e) {
     commune: e.target.commune.value,
     source: 'prescripteur-pac-signup'
   };
-  fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-    .then(r => r.json())
-    .then(r => { if(r.ok) alert('Candidature reçue.\nContact dans 24h.\n06 04 43 34 20'); e.target.reset(); });
+  MPALead.hideError(e.target);
+  MPALead.post(data)
+    .then(ok => { if(ok) { alert('Candidature reçue.\nContact dans 24h.\n06 04 43 34 20'); e.target.reset(); } else { MPALead.showError(e.target); } });
 }
 </script>
 
+<script src="/assets/js/lead-submit.js?v=20261205"></script>
 </body>
 </html>
