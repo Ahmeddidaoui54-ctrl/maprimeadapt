@@ -15,7 +15,6 @@
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
 <link rel="dns-prefetch" href="https://www.google-analytics.com">
-<link rel="dns-prefetch" href="https://formspree.io">
 <link rel="preload" as="image" href="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80&auto=format&fit=crop" fetchpriority="high">
 <title>MaPrimeAdapt | Adaptation logement senior partout en France — jusqu'à 70% financé</title>
 
@@ -2579,8 +2578,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     document.getElementById('modal').classList.remove('open');
     document.body.style.overflow = '';
   }
-  // ─── FORMSPREE ID — à remplacer après création du compte sur formspree.io ───
-  const FORMSPREE_ID = 'xzzpdqwk'; // TODO: remplacer par votre ID Formspree
+  let _leadSending = false; // évite les doubles envois du formulaire
 
   async function submitForm() {
     const prenom    = document.getElementById('f-prenom');
@@ -2598,34 +2596,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       return;
     }
 
-    // Formspree (prod) ou log local (dev)
-    try {
-      const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-      if (isLocal) {
-        // En local : tentative vers le serveur local, sinon log console
-        try {
-          await fetch('http://localhost:3001/api/lead', {
-            method:'POST', headers:{'Content-Type':'application/json'},
-            body: JSON.stringify({ prenom:prenom?.value, nom:nom?.value, telephone:telephone?.value, cp:cp?.value, situation })
-          });
-        } catch(_) { console.log('[Lead local]', { prenom:prenom?.value, nom:nom?.value, telephone:telephone?.value, cp:cp?.value, situation }); }
-      } else {
-        // En production : Formspree
-        await fetch('https://formspree.io/f/' + FORMSPREE_ID, {
-          method:'POST',
-          headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
-          body: JSON.stringify({
-            prenom: prenom?.value,
-            nom: nom?.value,
-            telephone: telephone?.value,
-            code_postal: cp?.value,
-            situation: situation,
-            source: document.referrer || 'direct',
-            _subject: '🏠 Nouveau lead MaPrimeAdapt IDF — ' + (prenom?.value || '') + ' ' + (cp?.value || '')
-          })
-        });
-      }
-    } catch(_) {}
+    if (document.getElementById('f-website')?.value) return; // pot de miel anti-robot
+    if (_leadSending) return;
+    const _btn = document.querySelector('#modal-body .btn-submit');
+    _leadSending = true;
+    MPALead.hideError(_btn);
+    // Envoi vers /api/lead (Cloudflare Pages Function -> Brevo). Aucun succès affiché si l'envoi échoue.
+    const _ok = await MPALead.post({
+      prenom: prenom?.value || '',
+      nom: nom?.value || '',
+      telephone: telephone.value,
+      cp: cp?.value || '',
+      situation: situation,
+      source: document.referrer || 'direct'
+    });
+    _leadSending = false;
+    if (!_ok) { MPALead.showError(_btn); return; }
+
 
     // GA4 conversion tracking
     try { if (typeof gtag !== 'undefined') gtag('event', 'generate_lead', { event_category:'form', event_label: situation || 'non_renseigné' }); } catch(_) {}
@@ -2785,6 +2772,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
   }
 
+  let _chatLeadSentFor = null; // un seul envoi réussi par numéro
   function sendLeadFromChat(phone) {
     // Extraire le prenom de la conversation si possible
     var prenom = '';
@@ -2813,21 +2801,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       'Source : Chatbot IA Sophie - maprimeadapt-idf.fr'
     ].join('\n');
 
-    fetch('https://formspree.io/f/' + FORMSPREE_ID, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        _subject: '[LEAD IA] ' + (prenom || 'Visiteur') + ' - ' + phone + ' - ' + horodatage,
-        _replyto: 'jeremy@maprimeadapt-idf.fr',
-        _cc: 'renovhabitatparis@gmail.com',
-        message: body,
-        prenom: prenom,
-        telephone: phone
-      })
-    }).catch(function() {});
-
-    // GA4 event
-    try { if (typeof gtag !== 'undefined') gtag('event', 'generate_lead', { event_category: 'chatbot_ia', event_label: 'sophie' }); } catch(_) {}
+    // Envoi vers /api/lead ; GA4 seulement si l'envoi a réussi, sinon message d'erreur dans le chat.
+    if (_chatLeadSentFor === phone) return;
+    MPALead.post({
+      prenom: prenom,
+      telephone: phone,
+      situation: 'Lead chatbot IA Sophie',
+      message: body,
+      source: 'chatbot-ia-sophie'
+    }).then(function(ok) {
+      if (ok) {
+        _chatLeadSentFor = phone;
+        try { if (typeof gtag !== 'undefined') gtag('event', 'generate_lead', { event_category: 'chatbot_ia', event_label: 'sophie' }); } catch(_) {}
+      } else {
+        addMsg(MPALead.ERROR_TEXT, 'bot');
+      }
+    });
   }
 
   function scheduleRelance() {
@@ -2924,5 +2913,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     setInterval(showToast, 25000);
   })();
 </script>
+<script src="/assets/js/lead-submit.js?v=20261205"></script>
 </body>
 </html>

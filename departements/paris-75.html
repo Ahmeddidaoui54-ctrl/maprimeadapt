@@ -474,5 +474,43 @@ function toggleNav(){
   document.body.style.overflow=open?'hidden':'';
 }
 </script>
+<script src="/assets/js/lead-submit.js?v=20261205"></script>
+<script>
+// Bouton « Être rappelé gratuitement » du modal : envoi vers /api/lead.
+(function(){
+  var modal = document.getElementById('modal-overlay');
+  var btn = modal && modal.querySelector('.btn-submit');
+  if (!btn) return;
+  var sending = false;
+  function flag(el){
+    el.style.borderColor = '#ef4444';
+    el.style.boxShadow = '0 0 0 3px rgba(239,68,68,.15)';
+    el.focus();
+    setTimeout(function(){ el.style.borderColor = ''; el.style.boxShadow = ''; }, 2500);
+  }
+  btn.addEventListener('click', function(){
+    if (sending) return;
+    var prenom = modal.querySelector('input[autocomplete="given-name"]');
+    var nom = modal.querySelector('input[autocomplete="family-name"]');
+    var tel = modal.querySelector('input[type="tel"]');
+    var cp = modal.querySelector('input[autocomplete="postal-code"]');
+    if (!tel.value || tel.value.replace(/\D/g, '').length < 9) { flag(tel); return; }
+    if (cp && cp.value && !/^\d{5}$/.test(cp.value.trim())) { flag(cp); return; }
+    sending = true;
+    MPALead.hideError(btn);
+    MPALead.post({
+      prenom: prenom ? prenom.value : '',
+      nom: nom ? nom.value : '',
+      telephone: tel.value,
+      cp: cp ? cp.value.trim() : '',
+      source: 'departement-paris-75'
+    }).then(function(ok){
+      sending = false;
+      if (ok) { window.location.href = '/merci.html'; return; }
+      MPALead.showError(btn);
+    });
+  });
+})();
+</script>
 </body>
 </html>

@@ -45,8 +45,10 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
 <script>
 function submitForm(e) {
   e.preventDefault();
-  fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nom: e.target.nom.value, tel: e.target.tel.value, source: 'remplacer-fioul-pac-vincennes-94', commune: 'vincennes', chauffage_actuel: 'fioul' }) }).then(r => r.json()).then(r => { if(r.ok) alert('Devis en 24-48h'); });
+  MPALead.hideError(e.target);
+  MPALead.post({ nom: e.target.nom.value, tel: e.target.tel.value, source: 'remplacer-fioul-pac-vincennes-94', commune: 'vincennes', chauffage_actuel: 'fioul' }) .then(ok => { if(ok) { alert('Devis en 24-48h'); } else { MPALead.showError(e.target); } });
 }
 </script>
+<script src="/assets/js/lead-submit.js?v=20261205"></script>
 </body>
 </html>

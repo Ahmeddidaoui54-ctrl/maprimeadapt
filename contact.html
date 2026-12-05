@@ -277,16 +277,20 @@ async function submitContactForm(e){
   if(!data.prenom || !data.telephone) return;
 
   const btn = e.target.querySelector('.btn-submit');
+  const btnLabel = btn.textContent;
   btn.disabled = true;
   btn.textContent = 'Envoi...';
 
-  try {
-    await fetch('/api/lead', {
-      method: 'POST',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify(data)
-    }).catch(()=>{});
+  MPALead.hideError(e.target);
+  const ok = await MPALead.post(data);
+  if(!ok){
+    btn.disabled = false;
+    btn.textContent = btnLabel;
+    MPALead.showError(e.target);
+    return;
+  }
 
+  try {
     if(typeof gtag !== 'undefined') gtag('event','generate_lead',{event_category:'contact_form',event_label:data.situation});
     if(typeof fbq !== 'undefined') fbq('track','Lead');
   } catch(_) {}
@@ -295,5 +299,6 @@ async function submitContactForm(e){
   document.getElementById('formConfirm').classList.add('show');
 }
 </script>
+<script src="/assets/js/lead-submit.js?v=20261205"></script>
 </body>
 </html>

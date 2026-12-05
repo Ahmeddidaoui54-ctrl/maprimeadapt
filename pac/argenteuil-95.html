@@ -255,7 +255,7 @@ h2{font-size:clamp(24px,3.2vw,34px);font-weight:800;letter-spacing:-.8px;line-he
     <div class="lead-form">
       <h3>Être rappelé sous 24h</h3>
       <p>Devis PAC personnalisé pour votre logement à Argenteuil.</p>
-      <form action="/api/lead" method="POST">
+      <form action="/api/lead" method="POST" data-mpa-lead>
         <input type="hidden" name="source" value="pac-argenteuil-95">
         <input type="hidden" name="commune" value="Argenteuil">
         <input type="text" name="prenom" placeholder="Prénom" required>
@@ -296,5 +296,6 @@ h2{font-size:clamp(24px,3.2vw,34px);font-weight:800;letter-spacing:-.8px;line-he
   </div>
 </footer>
 
+<script src="/assets/js/lead-submit.js?v=20261205"></script>
 </body>
 </html>

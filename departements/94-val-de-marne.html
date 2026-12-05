@@ -2463,8 +2463,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     document.getElementById('modal').classList.remove('open');
     document.body.style.overflow = '';
   }
-  // ─── FORMSPREE ID — à remplacer après création du compte sur formspree.io ───
-  const FORMSPREE_ID = 'xzzpdqwk'; // TODO: remplacer par votre ID Formspree
+  let _leadSending = false; // évite les doubles envois du formulaire
 
   async function submitForm() {
     const prenom    = document.getElementById('f-prenom');
@@ -2482,34 +2481,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       return;
     }
 
-    // Formspree (prod) ou log local (dev)
-    try {
-      const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-      if (isLocal) {
-        // En local : tentative vers le serveur local, sinon log console
-        try {
-          await fetch('http://localhost:3001/api/lead', {
-            method:'POST', headers:{'Content-Type':'application/json'},
-            body: JSON.stringify({ prenom:prenom?.value, nom:nom?.value, telephone:telephone?.value, cp:cp?.value, situation })
-          });
-        } catch(_) { console.log('[Lead local]', { prenom:prenom?.value, nom:nom?.value, telephone:telephone?.value, cp:cp?.value, situation }); }
-      } else {
-        // En production : Formspree
-        await fetch('https://formspree.io/f/' + FORMSPREE_ID, {
-          method:'POST',
-          headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
-          body: JSON.stringify({
-            prenom: prenom?.value,
-            nom: nom?.value,
-            telephone: telephone?.value,
-            code_postal: cp?.value,
-            situation: situation,
-            source: document.referrer || 'direct',
-            _subject: '🏠 Nouveau lead MaPrimeAdapt IDF — ' + (prenom?.value || '') + ' ' + (cp?.value || '')
-          })
-        });
-      }
-    } catch(_) {}
+    if (document.getElementById('f-website')?.value) return; // pot de miel anti-robot
+    if (_leadSending) return;
+    const _btn = document.querySelector('#modal-body .btn-submit');
+    _leadSending = true;
+    MPALead.hideError(_btn);
+    // Envoi vers /api/lead (Cloudflare Pages Function -> Brevo). Aucun succès affiché si l'envoi échoue.
+    const _ok = await MPALead.post({
+      prenom: prenom?.value || '',
+      nom: nom?.value || '',
+      telephone: telephone.value,
+      cp: cp?.value || '',
+      situation: situation,
+      source: document.referrer || 'direct'
+    });
+    _leadSending = false;
+    if (!_ok) { MPALead.showError(_btn); return; }
+
 
     // GA4 conversion tracking
     try { if (typeof gtag !== 'undefined') gtag('event', 'generate_lead', { event_category:'form', event_label: situation || 'non_renseigné' }); } catch(_) {}
@@ -2681,7 +2669,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           if (ok) {
             addMsg('Merci ' + (chatProfile.prenom || '') + ' ! Votre profil a bien été transmis à Jérémy. Il vous rappelle au ' + chatProfile.tel + ' dans les meilleurs délais. Vous pouvez aussi l\'appeler directement : 06 04 43 34 20 (Lun–Sam, 9h–18h).', 'bot');
           } else {
-            addMsg('Une erreur s\'est produite lors de l\'envoi. Appelez directement Jérémy au 06 04 43 34 20 ou écrivez à Jeremy@maprimeadapt-idf.fr.', 'bot');
+            addMsg(MPALead.ERROR_TEXT, 'bot');
           }
         });
         showQuick([]);
@@ -2738,19 +2726,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       'Source : Chatbot maprimeadapt-idf.fr'
     ].join('\n');
     var sujet = '[' + profil + '] Lead chatbot — ' + (chatProfile.prenom || 'Inconnu') + ' — ' + (chatProfile.tel || '') + ' — ' + horodatage;
-    fetch('https://formspree.io/f/' + FORMSPREE_ID, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        _subject: sujet,
-        _replyto: 'Jeremy@maprimeadapt-idf.fr',
-        _cc: 'renovhabitatparis@gmail.com',
-        message: body,
-        prenom: chatProfile.prenom,
-        telephone: chatProfile.tel,
-        profil_anah: profil
-      })
-    }).then(function(r) { callback(r.ok); }).catch(function() { callback(false); });
+    // Envoi vers /api/lead : callback(true) seulement si le serveur confirme l'envoi.
+    MPALead.post({
+      prenom: chatProfile.prenom || '',
+      telephone: chatProfile.tel || '',
+      situation: 'Lead chatbot — ' + profil,
+      message: body,
+      profil_anah: profil,
+      source: 'chatbot-departement'
+    }).then(callback);
   }
 
   function addMsg(text, type) {
@@ -2869,5 +2853,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     };
   })();
 </script>
+<script src="/assets/js/lead-submit.js?v=20261205"></script>
 </body>
 </html>

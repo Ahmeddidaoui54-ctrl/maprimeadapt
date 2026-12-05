@@ -296,16 +296,20 @@ async function submitNewsletter(e){
   if(!data.prenom || !data.email || !data.consent) return;
 
   const btn = e.target.querySelector('.btn-submit');
+  const btnLabel = btn.textContent;
   btn.disabled = true;
   btn.textContent = 'Inscription...';
 
-  try {
-    await fetch('/api/lead', {
-      method: 'POST',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify(data)
-    }).catch(()=>{});
+  MPALead.hideError(e.target);
+  const ok = await MPALead.post(data);
+  if(!ok){
+    btn.disabled = false;
+    btn.textContent = btnLabel;
+    MPALead.showError(e.target);
+    return;
+  }
 
+  try {
     if(typeof gtag !== 'undefined') gtag('event','newsletter_signup',{event_category:'newsletter',event_label:'page-newsletter'});
     if(typeof fbq !== 'undefined') fbq('track','Subscribe');
   } catch(_) {}
@@ -315,5 +319,6 @@ async function submitNewsletter(e){
   document.getElementById('formConfirm').classList.add('show');
 }
 </script>
+<script src="/assets/js/lead-submit.js?v=20261205"></script>
 </body>
 </html>

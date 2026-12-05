@@ -512,7 +512,7 @@ h2{font-size:clamp(26px,3.5vw,38px);font-weight:800;letter-spacing:-1px;line-hei
     <div class="lead-form">
       <h3 style="color:var(--green)">Être rappelé sous 24h</h3>
       <p>Nous vous rappelons avec une première estimation d'aides personnalisée.</p>
-      <form action="/api/lead" method="POST">
+      <form action="/api/lead" method="POST" data-mpa-lead>
         <input type="hidden" name="source" value="pac-2026">
         <input type="text" name="prenom" placeholder="Prénom" required>
         <input type="tel" name="tel" placeholder="Téléphone" required>
@@ -596,5 +596,6 @@ function calc(){
 calc();
 </script>
 
+<script src="/assets/js/lead-submit.js?v=20261205"></script>
 </body>
 </html>

@@ -125,13 +125,14 @@ function updateCalc() {
 function submitForm(e) {
   e.preventDefault();
   const data = { nom: e.target.nom.value, tel: e.target.tel.value, source: 'eco-ptz-pac' };
-  fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-    .then(r => r.json())
-    .then(r => { if(r.ok) alert('Pré-accord en 3-4 semaines\n06 04 43 34 20'); });
+  MPALead.hideError(e.target);
+  MPALead.post(data)
+    .then(ok => { if(ok) { alert('Pré-accord en 3-4 semaines\n06 04 43 34 20'); } else { MPALead.showError(e.target); } });
 }
 
 updateCalc();
 </script>
 
+<script src="/assets/js/lead-submit.js?v=20261205"></script>
 </body>
 </html>

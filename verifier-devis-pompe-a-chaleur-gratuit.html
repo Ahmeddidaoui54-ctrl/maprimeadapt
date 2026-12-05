@@ -449,21 +449,19 @@ function submitAudit(e) {
     source: 'audit-devis-pac'
   };
 
-  fetch('/api/lead', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data)
-  })
-  .then(r => r.json())
-  .then(r => {
-    if (r.ok) {
+  MPALead.hideError(e.target);
+  MPALead.post(data)
+  .then(ok => {
+    if (ok) {
       alert('Merci ! Nous vérifions votre devis.\n\nAnalyse en 24h.\n\nTéléphone: 06 04 43 34 20');
       e.target.reset();
+    } else {
+      MPALead.showError(e.target);
     }
-  })
-  .catch(err => console.error(err));
+  });
 }
 </script>
 
+<script src="/assets/js/lead-submit.js?v=20261205"></script>
 </body>
 </html>

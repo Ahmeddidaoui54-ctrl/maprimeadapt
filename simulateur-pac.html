@@ -245,7 +245,7 @@ h1{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-1.2px;line-hei
         <div class="cta-result">
           <h3>Confirmer par un appel expert</h3>
           <p>Nous vous rappelons sous 24h pour affiner l'estimation et lancer votre dossier gratuitement.</p>
-          <form class="cta-form" action="/api/lead" method="POST" onsubmit="return trackSubmit(this)">
+          <form class="cta-form" action="/api/lead" method="POST" data-mpa-lead data-mpa-lead-onsuccess="trackSubmit">
             <input type="hidden" name="source" value="simulateur-pac">
             <input type="hidden" name="estimation" id="est-hidden" value="">
             <input type="text" name="prenom" placeholder="Prénom" required>
@@ -356,6 +356,7 @@ function showResult(){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
+// Appelée par lead-submit.js seulement après un envoi réussi.
 function trackSubmit(f){
   try { if(typeof gtag !== 'undefined') gtag('event','simulateur_pac_lead',{event_category:'conversion'}); } catch(_){}
   return true;
@@ -370,5 +371,6 @@ function restart(){
 }
 </script>
 
+<script src="/assets/js/lead-submit.js?v=20261205"></script>
 </body>
 </html>
