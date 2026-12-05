@@ -2344,33 +2344,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     else setTimeout(function(){ if(!nav.classList.contains('open')) nav.style.display = ''; }, 350);
   }
 
-  // ─── SOCIAL PROOF TOAST ───
-  (function(){
-    var proofs = [
-      {avatar:'M', name:'Marie, Paris 15e', action:'vient de vérifier son éligibilité', amount:'→ 13 200 € obtenus'},
-      {avatar:'J', name:'Jacques, Versailles', action:'a déposé son dossier', amount:'→ Dossier accepté ✓'},
-      {avatar:'S', name:'Sylvie, Vincennes', action:'vient de simuler ses aides', amount:'→ 9 800 € estimés'},
-      {avatar:'R', name:'Robert, Créteil', action:'a contacté un conseiller', amount:'→ RDV fixé en 24h'},
-      {avatar:'C', name:'Colette, Montreuil', action:'vient de vérifier son éligibilité', amount:'→ 15 400 € obtenus'},
-    ];
-    var idx = 0;
-    function showToast(){
-      var toast = document.getElementById('sp-toast');
-      if(!toast) return;
-      var p = proofs[idx % proofs.length]; idx++;
-      document.getElementById('sp-avatar').textContent = p.avatar;
-      document.getElementById('sp-name').textContent = p.name;
-      document.getElementById('sp-action').textContent = p.action;
-      document.getElementById('sp-amount').textContent = p.amount;
-      toast.classList.add('show');
-      setTimeout(function(){ toast.classList.remove('show'); }, 4000);
-    }
-    // Premier toast après 6s, puis toutes les 18s
-    setTimeout(function(){
-      showToast();
-      setInterval(showToast, 18000);
-    }, 6000);
-  })();
   function toggleFaq(btn) {
     const item = btn.closest('.faq-item');
     const isOpen = item.classList.contains('open');
