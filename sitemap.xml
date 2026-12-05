@@ -385,6 +385,42 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.maprimeadapt-idf.fr/pac/seine-et-marne-77</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.maprimeadapt-idf.fr/pac/yvelines-78</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.maprimeadapt-idf.fr/pac/essonne-91</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.maprimeadapt-idf.fr/pac/val-d-oise-95</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.maprimeadapt-idf.fr/pac/pavillon-seine-saint-denis-val-de-marne</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.maprimeadapt-idf.fr/pac/paris-appartement</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.maprimeadapt-idf.fr/sitemap-pac.xml</loc>
     <lastmod>2026-09-27</lastmod>
     <changefreq>weekly</changefreq>
