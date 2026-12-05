@@ -1,4 +1,8 @@
 {
+  "scripts": {
+    "check:indexation": "node scripts/garde-fou-indexation.mjs",
+    "check:indexation:offline": "node scripts/garde-fou-indexation.mjs --offline"
+  },
   "devDependencies": {
     "wrangler": "^4.78.0"
   }
