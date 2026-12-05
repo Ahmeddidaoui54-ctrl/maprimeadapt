@@ -202,6 +202,10 @@ h2{font-size:clamp(26px,3.5vw,38px);font-weight:800;letter-spacing:-1px;line-hei
 .footer-col a{display:block;color:rgba(255,255,255,.7);margin-bottom:8px;font-size:13px}
 .footer-col a:hover{color:#fff}
 .footer-legal{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-size:12px;opacity:.65;line-height:1.6}
+/* Liens par territoire */
+.territoires{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;max-width:960px;margin:0 auto}
+.territoires a{display:block;background:#fff;border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:10px;padding:14px 16px;font-weight:700;color:var(--green)}
+.territoires a span{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:4px}
 </style>
 </head>
 <body>
@@ -468,6 +472,25 @@ h2{font-size:clamp(26px,3.5vw,38px);font-weight:800;letter-spacing:-1px;line-hei
         <h3>Accompagnement 100 % gratuit</h3>
         <p>Un seul interlocuteur du diagnostic au versement final. Notre rémunération vient d'une commission artisan post-travaux — jamais de facture pour vous.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pages par territoire (ajout du 05/12/2026) -->
+<section class="section" id="territoires">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Par territoire</span>
+      <h2>La pompe à chaleur dans votre département</h2>
+      <p class="section-lead">Chiffres Insee du logement, contraintes et exemple de calcul propres à chaque territoire.</p>
+    </div>
+    <div class="territoires">
+      <a href="/pac/seine-et-marne-77">Seine-et-Marne (77)<span>Sortir du fioul ou du gaz en maison</span></a>
+      <a href="/pac/yvelines-78">Yvelines (78)<span>Chaudière gaz et radiateurs anciens</span></a>
+      <a href="/pac/essonne-91">Essonne (91)<span>Pavillons des années 70-80, gaz ou électrique</span></a>
+      <a href="/pac/val-d-oise-95">Val-d'Oise (95)<span>PAC air/eau ou géothermique</span></a>
+      <a href="/pac/pavillon-seine-saint-denis-val-de-marne">Pavillons du 93 et du 94<span>Voisinage, démarches, copropriété</span></a>
+      <a href="/pac/paris-appartement">Paris en appartement<span>Ce qui est possible, sans promesse</span></a>
     </div>
   </div>
 </section>
