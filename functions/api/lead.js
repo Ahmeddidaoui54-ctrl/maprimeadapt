@@ -6,7 +6,8 @@
 // lues via context.env (https://developers.cloudflare.com/pages/functions/bindings/#environment-variables) :
 //   BREVO_API_KEY  (obligatoire, secret) — sans elle : réponse 503, jamais de faux « ok »
 //   BREVO_LIST_ID  (facultatif, défaut 2)
-//   BREVO_SENDER   (facultatif, défaut noreply@maprimeadapt-idf.fr ; expéditeur validé dans Brevo)
+//   BREVO_SENDER   (facultatif, défaut jeremy@maprimeadapt-idf.fr ; DOIT être un expéditeur validé dans Brevo,
+//                  sinon Brevo accepte l'appel puis rejette l'e-mail : « sender … is not valid », journal du 05/12/2026)
 //   NOTIF_EMAIL    (facultatif, défaut contact@maprimeadapt-idf.fr ; destinataire des notifications)
 //
 // Réponses :
@@ -119,7 +120,7 @@ export async function onRequestPost({ request, env }) {
     return reply(503, { error: ERROR_MESSAGE, code:'not_configured' });
   }
   const LIST_ID    = parseInt(env.BREVO_LIST_ID || '2', 10) || 2;
-  const SENDER     = env.BREVO_SENDER     || 'noreply@maprimeadapt-idf.fr';
+  const SENDER     = env.BREVO_SENDER     || 'jeremy@maprimeadapt-idf.fr';
   const NOTIF      = env.NOTIF_EMAIL      || 'contact@maprimeadapt-idf.fr';
   const headers = { 'api-key': BREVO_KEY, 'Content-Type':'application/json', 'Accept':'application/json' };
 
