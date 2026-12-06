@@ -149,7 +149,7 @@ export async function onRequestPost({ request, env }) {
       body: JSON.stringify({
         sender: { name:'MaPrimeAdapt Lead', email: SENDER },
         to: [{ email: NOTIF }],
-        subject: `Nouveau lead — ${esc(prenom)} ${esc(nom)} (${esc(cp)})`,
+        subject: `Nouveau lead — ${esc(prenom)} ${esc(nom)}`.trim() + (cp ? ` (${esc(cp)})` : ''),
         htmlContent: `<p><b>${esc(prenom)} ${esc(nom)}</b><br>📞 ${esc(telephone)}<br>📍 ${esc(cp)}`
           + (email ? `<br>✉️ ${esc(email)}` : '')
           + `<br>Situation : ${esc(situation)}<br>Page d'origine : ${esc(page || '-')}${extraHtml}</p>`,
